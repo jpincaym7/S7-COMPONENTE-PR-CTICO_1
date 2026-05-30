@@ -1,0 +1,27 @@
+.card {
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  border: var(--border-width) solid var(--color-border);
+  transition: all var(--transition-base);
+}
+
+.default {
+  background: var(--color-surface);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.elevated {
+  background: var(--color-surface-elevated);
+  box-shadow: var(--shadow-lg);
+}
+
+.hoverable:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--color-border-hover);
+}

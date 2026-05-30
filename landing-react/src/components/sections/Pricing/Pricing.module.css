@@ -1,0 +1,105 @@
+.section {
+  background: var(--gradient-surface);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.cardWrap {
+  opacity: 1;
+  animation: fadeInUp 0.6s var(--ease-out) both;
+}
+.cardWrap.visible {
+}
+
+.highlighted {
+  position: relative;
+  z-index: 1;
+}
+@media (min-width: 768px) {
+  .highlighted { transform: scale(1.05); }
+  .highlighted.visible {
+    animation: scaleIn 0.6s var(--ease-spring) both;
+  }
+}
+
+.highlighted::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: var(--radius-xl);
+  background: var(--gradient-primary);
+  z-index: -1;
+}
+
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.badgeWrap {
+  align-self: flex-start;
+}
+
+.planName {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.priceWrap {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.price {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-bold);
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.period {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+}
+
+.planDesc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.check {
+  color: var(--color-success);
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
